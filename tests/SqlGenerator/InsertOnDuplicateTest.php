@@ -14,6 +14,8 @@ declare(strict_types=1);
 
 namespace EcomDev\DatabaseStreaming\SqlGenerator;
 
+use EcomDev\DatabaseStreaming\Exception\EmptyIdentifierException;
+use EcomDev\DatabaseStreaming\Exception\InvalidBatchSizeException;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
@@ -21,36 +23,44 @@ class InsertOnDuplicateTest extends TestCase
 {
     private InsertOnDuplicate $insertOnDuplicate;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         $this->insertOnDuplicate = new InsertOnDuplicate();
     }
 
     #[Test]
-    public function generatesSimpleInsert()
+    public function generatesSimpleInsert(): void
     {
-        $this->assertEquals(
-            'INSERT INTO `catalog_product_entity` (`sku`) VALUES (?),(?)',
-            $this->insertOnDuplicate->generate(
-                'catalog_product_entity',
-                ['sku'],
-                2
-            )
+        $sql = $this->insertOnDuplicate->generate('catalog_product_entity', ['sku'], 2);
+
+        $this->assertSame('INSERT INTO `catalog_product_entity` (`sku`) VALUES (?),(?)', $sql);
+    }
+
+    #[Test]
+    public function generatesInsertOnDuplicate(): void
+    {
+        $sql = $this->insertOnDuplicate->generate('catalog_product_entity', ['sku', 'type_id'], 4, ['type_id']);
+
+        $this->assertSame(
+            'INSERT INTO `catalog_product_entity` (`sku`,`type_id`)'
+            . ' VALUES (?,?),(?,?),(?,?),(?,?) AS `new` ON DUPLICATE KEY UPDATE `type_id` = `new`.`type_id`',
+            $sql
         );
     }
 
     #[Test]
-    public function generatesInsertOnDuplicate()
+    public function rejectsEmptyColumns(): void
     {
-        $this->assertEquals(
-            'INSERT INTO `catalog_product_entity` (`sku`,`type_id`)'
-            . ' VALUES (?,?),(?,?),(?,?),(?,?) AS `new` ON DUPLICATE KEY UPDATE `type_id` = `new`.`type_id`',
-            $this->insertOnDuplicate->generate(
-                'catalog_product_entity',
-                ['sku', 'type_id'],
-                4,
-                ['type_id']
-            )
-        );
+        $this->expectExceptionObject(EmptyIdentifierException::emptyColumnList());
+
+        $this->insertOnDuplicate->generate('catalog_product_entity', [], 1);
+    }
+
+    #[Test]
+    public function rejectsNonPositiveRowCount(): void
+    {
+        $this->expectExceptionObject(InvalidBatchSizeException::mustBePositive(0));
+
+        $this->insertOnDuplicate->generate('catalog_product_entity', ['sku'], 0);
     }
 }

@@ -14,6 +14,9 @@ declare(strict_types=1);
 
 namespace EcomDev\DatabaseStreaming\SqlGenerator;
 
+use EcomDev\DatabaseStreaming\Exception\EmptyIdentifierException;
+use EcomDev\DatabaseStreaming\Exception\InvalidBatchSizeException;
+
 class InsertOnDuplicate
 {
     /**
@@ -25,6 +28,14 @@ class InsertOnDuplicate
      */
     public function generate(string $tableName, array $columns, int $rowCount, array $onUpdate = []): string
     {
+        if ($columns === []) {
+            throw EmptyIdentifierException::emptyColumnList();
+        }
+
+        if ($rowCount < 1) {
+            throw InvalidBatchSizeException::mustBePositive($rowCount);
+        }
+
         $sqlOnUpdate = '';
 
         if ($onUpdate) {
