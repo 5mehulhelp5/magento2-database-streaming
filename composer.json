@@ -33,7 +33,7 @@
         }
     },
     "scripts": {
-        "test": "paratest ./tests/ ",
+        "test": "XDEBUG_MODE=coverage paratest ./tests/ --coverage-text",
         "unit": "paratest ./tests/ --exclude-group=slow",
         "static:phpstan": "phpstan analyse -c phpstan.neon",
         "static:phpcs": "phpcs ./src/ ./tests/",
