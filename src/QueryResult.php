@@ -22,14 +22,14 @@ interface QueryResult
     /**
      * Fetches a row from the result set as a list
      *
-     * @return list<scalar>|false
+     * @return list<scalar|null>|false
      */
     public function fetchRow(): array|false;
 
     /**
      * Fetches a row from the result set as an associative array
      *
-     * @return array<string,scalar>|false
+     * @return array<string, scalar|null>|false
      */
     public function fetchAssoc(): array|false;
 
@@ -38,7 +38,12 @@ interface QueryResult
      *
      * @param int $column
      *
-     * @return scalar|null
+     * @return scalar|null|false
      */
-    public function fetch(int $column): mixed;
+    public function fetch(int $column = 0): mixed;
+
+    /**
+     * Closes and drains any unread rows from the result set
+     */
+    public function close(): void;
 }

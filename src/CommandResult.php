@@ -14,8 +14,6 @@ declare(strict_types=1);
 
 namespace EcomDev\DatabaseStreaming;
 
-use PDOStatement;
-
 interface CommandResult
 {
     public function affectedRows(): int;

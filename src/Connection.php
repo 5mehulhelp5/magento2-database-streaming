@@ -18,6 +18,8 @@ use Magento\Framework\DB\Select;
 
 interface Connection
 {
+    public function select(): Select;
+
     public function selectIn(string $field, int $count): Select;
 
     public function selectRange(string $field): Select;
@@ -31,6 +33,10 @@ interface Connection
     public function commit(): void;
 
     public function rollback(): void;
+
+    public function isInTransaction(): bool;
+
+    public function quoteIdentifier(string $identifier): string;
 
     public function tableName(string $tableName): string;
 }

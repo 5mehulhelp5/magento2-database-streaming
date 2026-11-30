@@ -16,7 +16,7 @@ namespace EcomDev\DatabaseStreaming;
 
 interface ConnectionPool
 {
-    public function acquire(string $connectionName): Connection;
+    public function acquire(): Connection;
 
-    public function release(string $connectionName, Connection $connection): void;
+    public function release(Connection $connection): void;
 }

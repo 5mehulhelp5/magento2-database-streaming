@@ -23,16 +23,21 @@ namespace EcomDev\DatabaseStreaming;
 interface Statement
 {
     /**
+     * Returns a statement configured to pad trailing parameters up to the given count
+     */
+    public function withPadding(int $parameterCount): self;
+
+    /**
      * Executes command statement
      *
-     * @param list<scalar> $parameters
+     * @param list<scalar|null> $parameters
      */
-    public function executeCommand(array $parameters): CommandResult;
+    public function executeCommand(array $parameters = []): CommandResult;
 
     /**
      * Executes query statement and returns result set
      *
-     * @param list<scalar> $parameters
+     * @param list<scalar|null> $parameters
      */
-    public function executeQuery(array $parameters): QueryResult;
+    public function executeQuery(array $parameters = []): QueryResult;
 }
