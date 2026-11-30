@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="ecomdev_data_streaming_entity" resource="default" engine="innodb" comment="Database Streaming Test Entity">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true" comment="Entity ID"/>
+        <column xsi:type="varchar" name="sku" nullable="false" length="64" comment="SKU"/>
+        <column xsi:type="varchar" name="type_id" nullable="false" length="32" default="simple" comment="Type ID"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+    </table>
+
+    <table name="ecomdev_data_streaming_attribute" resource="default" engine="innodb" comment="Database Streaming Test Attributes">
+        <column xsi:type="int" name="value_id" unsigned="true" nullable="false" identity="true" comment="Value ID"/>
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" comment="Entity ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" default="0" comment="Store ID"/>
+        <column xsi:type="varchar" name="value" nullable="true" length="255" comment="Value"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="value_id"/>
+        </constraint>
+        <index referenceId="ECOMDEV_DATA_STREAMING_ATTRIBUTE_ENTITY_ID" indexType="btree">
+            <column name="entity_id"/>
+        </index>
+    </table>
+
+    <table name="ecomdev_data_streaming_relation" resource="default" engine="innodb" comment="Database Streaming Test Relations">
+        <column xsi:type="int" name="parent_id" unsigned="true" nullable="false" comment="Parent ID"/>
+        <column xsi:type="int" name="child_id" unsigned="true" nullable="false" comment="Child ID"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="parent_id"/>
+            <column name="child_id"/>
+        </constraint>
+    </table>
+
+    <table name="ecomdev_data_streaming_price_index" resource="default" engine="innodb" comment="Database Streaming Test Price Index">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" comment="Entity ID"/>
+        <column xsi:type="smallint" name="website_id" unsigned="true" nullable="false" comment="Website ID"/>
+        <column xsi:type="decimal" name="price" scale="4" precision="12" nullable="true" comment="Price"/>
+        <column xsi:type="decimal" name="final_price" scale="4" precision="12" nullable="true" comment="Final Price"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+            <column name="website_id"/>
+        </constraint>
+    </table>
+</schema>

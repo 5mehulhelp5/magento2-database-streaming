@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="ecomdev_data_streaming_decl_parent" resource="default" engine="innodb" comment="Declarative Test Parent">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true" comment="Entity ID"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+    </table>
+
+    <table name="ecomdev_data_streaming_decl_index" resource="default" engine="innodb" comment="Declarative Test Index">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" comment="Entity ID"/>
+        <column xsi:type="smallint" name="website_id" unsigned="true" nullable="false" comment="Website ID"/>
+        <column xsi:type="decimal" name="price" scale="4" precision="12" nullable="true" comment="Price"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+            <column name="website_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="ECOMDEV_DATA_STREAMING_DECL_INDEX_ENTITY_ID_PARENT_ENTITY_ID"
+                    table="ecomdev_data_streaming_decl_index" column="entity_id"
+                    referenceTable="ecomdev_data_streaming_decl_parent" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <index referenceId="ECOMDEV_DATA_STREAMING_DECL_INDEX_WEBSITE_ID" indexType="btree">
+            <column name="website_id"/>
+        </index>
+    </table>
+</schema>

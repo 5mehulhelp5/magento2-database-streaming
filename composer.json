@@ -8,12 +8,16 @@
         "magento/framework": "^103.0"
     },
     "require-dev": {
-        "ecomdev/magento2-test-essentials": "^2.0",
+        "ecomdev/magento2-test-essentials": "^2.2",
         "phpunit/phpunit": "^13.4",
         "phpmd/phpmd": "^3.0",
         "brianium/paratest": "^7.7",
         "squizlabs/php_codesniffer": "^4.0",
-        "phpstan/phpstan": "^2.3"
+        "phpstan/phpstan": "^2.3",
+        "ecomdev/testcontainers-magento-data": "^2.1"
+    },
+    "suggest": {
+        "ecomdev/magento2-test-essentials": "Fast mock-free ObjectManager and MySQL test helpers for Magento 2"
     },
     "license": ["GPL-3.0-or-later", "proprietary"],
     "authors": [
